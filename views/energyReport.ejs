@@ -1,0 +1,32 @@
+<%- include('partials/header.ejs') %>
+
+<div class="container mt-4">
+  <h3>Báo cáo tiêu thụ điện năng (theo delta)</h3>
+  <p>Từ <%= fromDate %> đến <%= toDate %></p>
+
+  <% if (dailyTotals && Object.keys(dailyTotals).length > 0) { %>
+    <% Object.keys(dailyTotals).forEach(date => { %>
+      <h5 class="mt-3"><%= date %></h5>
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Máy</th>
+            <th>Tiêu thụ (kWh)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% Object.keys(dailyTotals[date]).forEach(machine => { %>
+            <tr>
+              <td><%= machine %></td>
+              <td><%= dailyTotals[date][machine] %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% }) %>
+  <% } else { %>
+    <p>Không có dữ liệu trong khoảng thời gian này.</p>
+  <% } %>
+</div>
+
+<%- include('partials/footer.ejs') %>

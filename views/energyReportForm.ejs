@@ -1,0 +1,29 @@
+<%- include('partials/header.ejs') %>
+
+<div class="container mt-4">
+  <h3>Báo cáo điện năng tiêu thụ</h3>
+
+  <form method="get" action="/energy/report/data" class="row g-3 mb-4">
+    <div class="col-md-3">
+      <label>Loại báo cáo</label>
+      <select name="type" class="form-select" required>
+        <option value="day" <%= type === 'day' ? 'selected' : '' %>>Ngày</option>
+        <option value="week" <%= type === 'week' ? 'selected' : '' %>>Tuần</option>
+        <option value="month" <%= type === 'month' ? 'selected' : '' %>>Tháng</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label>Từ ngày</label>
+      <input type="date" name="startDate" class="form-control" value="<%= fromDate || '' %>" required>
+    </div>
+    <div class="col-md-3">
+      <label>Đến ngày</label>
+      <input type="date" name="endDate" class="form-control" value="<%= toDate || '' %>">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary">Xem báo cáo</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer.ejs') %>
